@@ -18,6 +18,7 @@ function waitForDemo($process, callable $ready) {
     throw new RuntimeException('Dịch vụ không khởi động được. Kiểm tra runtime/demo.log.');
 }
 $exit = 0;
+$ownerLock = null;
 try {
     echo "TRẠM LƯU  |  DEMO NỘI BỘ\n";
     $private = is_file('runtime/private-db');
@@ -27,6 +28,10 @@ try {
     if (!is_dir('runtime') && !mkdir('runtime')) throw new RuntimeException('Hãy giải nén vào thư mục có quyền ghi.');
     if (!is_dir('runtime/sessions')) mkdir('runtime/sessions');
     if (!$private) {
+        if (in_array('--start-xampp',$argv,true)) {
+            require_once __DIR__.'/xampp.php';
+            $ownerLock = startXamppForWeb();
+        }
         require __DIR__.'/install.php';
     } else {
         $config = 'runtime/store.php';
@@ -72,6 +77,7 @@ try {
     $exit = 1;
 } finally {
     if (isset($web)) {proc_terminate($web); proc_close($web);}
+    if ($ownerLock) releaseXamppForWeb($ownerLock);
     if ($private && isset($db)) {
         if ($db->inTransaction()) $db->rollBack();
         try { $db->exec('SHUTDOWN'); } catch (PDOException $ignored) {

@@ -29,6 +29,7 @@ try {
     $check = new PDO("mysql:host=127.0.0.1;port=3306;dbname=$name;charset=utf8mb4",$name,$config['password']);
     $check->query('SELECT id FROM games LIMIT 1');
 } catch (Throwable $e) {
+    if (isset($ownerLock) && $ownerLock) throw $e;
     fwrite(STDERR,"Không mở được web. Kiểm tra MySQL trong XAMPP (cổng 3306).\n".$e->getMessage()."\n");
     exit(1);
 }

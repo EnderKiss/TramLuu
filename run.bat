@@ -28,13 +28,11 @@ powershell.exe -NoProfile -Command ^
  "$state=DbState; if($state -eq 0 -and $xampp){" ^
  "  $ini=Join-Path $xampp 'mysql/bin/my.ini'; $exe=Join-Path $xampp 'mysql/bin/mysqld.exe';" ^
  "  $section=''; foreach($line in [IO.File]::ReadLines($ini)){if($line -match '^\s*\[([^\]]+)\]'){$section=$Matches[1]};if($section -eq 'mysqld' -and $line -match '^\s*port\s*=\s*(\d+)' -and $Matches[1] -ne '3306'){Write-Host 'MySQL cua XAMPP khong dung cong 3306. Kiem tra my.ini.';exit 4}};" ^
- "  Write-Host 'Dang khoi dong MySQL tai' $xampp; $proc=$null;" ^
- "  try{$proc=Start-Process -FilePath $exe -WorkingDirectory $xampp -ArgumentList '--defaults-file=mysql/bin/my.ini','--standalone','--bind-address=127.0.0.1' -WindowStyle Hidden -PassThru}catch{Write-Host $_.Exception.Message;exit 4};" ^
- "  for($i=0;$i -lt 60;$i++){Start-Sleep -Milliseconds 250;$state=DbState;if($state -eq 1 -or $proc.HasExited){break}};" ^
- "  if($state -ne 1){Write-Host 'MySQL chua san sang. Kiem tra log trong mysql/data hoac XAMPP Control Panel.';exit 4}" ^
+ "  if(!$php){exit 11}; [IO.File]::WriteAllText((Join-Path $env:TL_HOME 'runtime/xampp-path.txt'),$xampp);exit 14;" ^
  "}; if($state -eq 2){Write-Host 'Cong 3306 dang ban hoac MySQL chua san sang.';exit 4};" ^
  "if($state -eq 1){Write-Host 'MySQL san sang.';exit (10+[int](!$php))}; if($mysql -or (Test-Path runtime/store.php) -or (Get-Service -Name 'MySQL*','MariaDB*' -ErrorAction SilentlyContinue)){Write-Host 'Khong tim thay XAMPP. Chon thu muc XAMPP hoac bat MySQL tren cong 3306.';exit 4};Write-Host 'Chua tim thay MySQL hoac MariaDB.';exit (12+[int](!$php))"
 set "TL_MISSING=%errorlevel%"
+if "%TL_MISSING%"=="14" goto run
 if "%TL_MISSING%"=="10" goto run
 if "%TL_MISSING%"=="4" goto retry
 if not "%TL_MISSING%"=="11" if not "%TL_MISSING%"=="12" if not "%TL_MISSING%"=="13" goto error
@@ -72,7 +70,7 @@ if not errorlevel 1 (
   if not defined TL_OPTION start "" "http://127.0.0.1:18087/"
   exit /b 0
 )
-powershell.exe -NoProfile -Command "$p=(Get-Content runtime/php-path.txt -Raw -Encoding UTF8).Trim();$ext=Join-Path (Split-Path -LiteralPath $p) ext; $argsWeb=@();if($env:TL_OPTION -eq '--no-browser'){$argsWeb+='--no-browser'}; & $p -n -d ('extension_dir='+$ext) -d extension=mbstring -d extension=pdo_mysql -d extension=fileinfo launch.php @argsWeb;exit $LASTEXITCODE"
+powershell.exe -NoProfile -Command "$p=(Get-Content runtime/php-path.txt -Raw -Encoding UTF8).Trim();$ext=Join-Path (Split-Path -LiteralPath $p) ext; $argsWeb=@();if($env:TL_MISSING -eq '14'){$argsWeb+='--start-xampp'};if($env:TL_OPTION -eq '--no-browser'){$argsWeb+='--no-browser'}; & $p -n -d ('extension_dir='+$ext) -d extension=mbstring -d extension=pdo_mysql -d extension=fileinfo launch.php @argsWeb;exit $LASTEXITCODE"
 if errorlevel 1 goto error
 exit /b 0
 :unpack
