@@ -97,16 +97,16 @@ if ($home):
 $features = rows("SELECT g.slug,g.name,g.sku,g.sale_percent,$platforms,
     (SELECT MIN(v.price) FROM variants v WHERE v.game_id=g.id AND v.stock>0) original_price,
     (SELECT MIN($unit) FROM variants v WHERE v.game_id=g.id AND v.stock>0) price
-    FROM games g WHERE g.active=1 AND g.sku IN ('TL-tsushima','TL-hades','TL-hollow','TL-elden','TL-re4','TL-ori','TL-stray')");
+    FROM games g WHERE g.active=1 AND g.sku IN ('TL-tsushima','TL-hades','TL-hollow','TL-elden','TL-re4','TL-ori','TL-stray','TL-game-1091500','TL-game-1174180')");
 $features = array_column($features,null,'sku');
-$slides = array_intersect(['tsushima','ori','stray'],array_map(static fn($sku)=>substr($sku,3),array_keys($features)));
+$slides = array_intersect(['tsushima','game-1091500','ori','game-1174180','stray'],array_map(static fn($sku)=>substr($sku,3),array_keys($features)));
 ?>
 <section class="marquee" aria-label="Game tiêu điểm">
 <?php if ($slides): ?>
 <div class="spotlight">
-<div aria-live="polite">
+<div class="slide-track" aria-live="off">
 <?php foreach ($slides as $sku): $product=$features['TL-'.$sku]; ?>
-<a class="poster poster-center slide-<?= $sku ?>" href="/product/<?= e($product['slug']) ?>" <?= $sku===reset($slides)?'':'hidden' ?>>
+<a class="poster poster-center slide-<?= $sku ?>" href="/product/<?= e($product['slug']) ?>" <?= $sku===reset($slides)?'':'inert' ?>>
     <img src="/art/<?= $sku ?>-wide.jpg" alt="" fetchpriority="<?= $sku===reset($slides)?'high':'low' ?>">
     <div class="poster-copy">
         <span class="system"><?= e(implode(' · ',array_reverse($labels($product)))) ?></span>
@@ -114,7 +114,11 @@ $slides = array_intersect(['tsushima','ori','stray'],array_map(static fn($sku)=>
         <h1>Ghost of<br><em>Tsushima</em></h1><p>Director’s Cut</p>
         <?php elseif ($sku==='ori'): ?>
         <h1>Ori</h1><p>and the Will of the Wisps</p>
-        <?php else: ?><h1>Stray</h1><?php endif ?>
+        <?php elseif ($sku==='game-1091500'): ?>
+        <h1>Cyberpunk<br><em>2077</em></h1>
+        <?php elseif ($sku==='game-1174180'): ?>
+        <h1>Red Dead<br>Redemption 2</h1>
+        <?php else: ?><h1><?= e($product['name']) ?></h1><?php endif ?>
         <span class="poster-cta">Khám phá game <span aria-hidden="true">↗</span></span>
     </div>
 </a>
@@ -125,6 +129,7 @@ $slides = array_intersect(['tsushima','ori','stray'],array_map(static fn($sku)=>
 <button aria-label="Game trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 <span>1 / <?= count($slides) ?></span>
 <button aria-label="Game tiếp theo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<button class="slide-toggle" aria-label="Tạm dừng chuyển banner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
 </div>
 <script>
 (() => {
@@ -133,15 +138,50 @@ $slides = array_intersect(['tsushima','ori','stray'],array_map(static fn($sku)=>
     let current = 0;
     controls.hidden = false;
     const area = controls.parentElement;
-    function move(step) {
-        const focused = document.activeElement === slides[current];
-        slides[current].hidden = true;
-        current = (current + step + slides.length) % slides.length;
-        slides[current].hidden = false;
-        if (focused) slides[current].focus({preventScroll:true});
-        controls.querySelector('span').textContent = (current+1)+' / '+slides.length;
+    const toggle = controls.querySelector('.slide-toggle');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let paused = motion.matches;
+    let timer;
+    function schedule() {
+        clearTimeout(timer);
+        const stopped = paused || document.hidden || slides[current] === document.activeElement;
+        slides[0].parentElement.setAttribute('aria-live', stopped ? 'polite' : 'off');
+        if (!stopped) timer = setTimeout(() => move(1), 5000);
     }
-    controls.querySelectorAll('button').forEach((button,index) => {
+    function setPaused(value) {
+        paused = value;
+        toggle.setAttribute('aria-label', paused ? 'Tự động chuyển banner' : 'Tạm dừng chuyển banner');
+        toggle.querySelector('path').setAttribute('d', paused ? 'M6 4l13 8-13 8z' : 'M8 5v14M16 5v14');
+        schedule();
+    }
+    toggle.onclick = () => setPaused(!paused);
+    motion.addEventListener('change', () => setPaused(motion.matches));
+    document.addEventListener('visibilitychange', schedule);
+    area.addEventListener('focusin', schedule);
+    area.addEventListener('focusout', () => queueMicrotask(schedule));
+    setPaused(paused);
+    let transitions = [];
+    function move(step) {
+        transitions.forEach(animation => animation.cancel());
+        const outgoing = slides[current];
+        const focused = document.activeElement === outgoing;
+        outgoing.inert = true;
+        current = (current + step + slides.length) % slides.length;
+        const incoming = slides[current];
+        incoming.inert = false;
+        if (!motion.matches) {
+            const timing = {duration: 520, easing: 'cubic-bezier(.22,.72,.22,1)'};
+            const frame = x => ({transform: 'translateX('+x+'%)', visibility: 'visible'});
+            transitions = [
+                outgoing.animate([frame(0), frame(-100*step)], timing),
+                incoming.animate([frame(100*step), frame(0)], timing)
+            ];
+        }
+        if (focused) incoming.focus({preventScroll:true});
+        controls.querySelector('span').textContent = (current+1)+' / '+slides.length;
+        schedule();
+    }
+    controls.querySelectorAll('button:not(.slide-toggle)').forEach((button,index) => {
         button.onclick = () => move(index ? 1 : -1);
     });
     area.addEventListener('keydown', event => {
@@ -151,15 +191,18 @@ $slides = array_intersect(['tsushima','ori','stray'],array_map(static fn($sku)=>
     });
     let start;
     area.addEventListener('touchstart', e => {
+        clearTimeout(timer);
         start = e.touches.length===1 ? e.touches[0] : null;
     },{passive:true});
     area.addEventListener('touchend', e => {
+        schedule();
         if (!start) return;
         const end = e.changedTouches[0];
         const dx = end.clientX - start.clientX;
         if (Math.abs(dx)>55 && Math.abs(dx)>Math.abs(end.clientY-start.clientY)*1.5) move(dx<0?1:-1);
         start = null;
     });
+    area.addEventListener('touchcancel', () => { start = null; schedule(); });
 })();
 </script>
 <?php endif ?>
