@@ -1,0 +1,12 @@
+This product includes PHP software, freely available from
+<http://www.php.net/software/>.
+Xem php/license.txt và php/readme-redist-bins.txt.
+MariaDB Server (GPLv2) — xem mariadb/COPYING, CREDITS, THIRDPARTY.
+Mã nguồn MariaDB 10.11.19 theo phiên bản đóng gói
+https://github.com/MariaDB/server/tree/mariadb-10.11.19
+qrcode-generator — xem public/vendor/qrcode-LICENSE.txt.
+Dữ liệu địa chỉ được rút gọn và nhóm theo tỉnh từ Địa Chỉ Việt
+https://diachiviet.com/du-lieu-mo/ (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+Ảnh game dùng để minh họa bài tập, gồm bìa từ Steam CDN.
+Tên, nhãn hiệu và hình ảnh game thuộc các chủ sở hữu tương ứng.

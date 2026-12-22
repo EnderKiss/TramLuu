@@ -10,3 +10,7 @@
 .idea/
 Thumbs.db
 Desktop.ini
+/php/
+/mariadb/
+!/tools/php.zip
+!/tools/mariadb.zip

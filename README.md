@@ -1,14 +1,25 @@
 # Trạm Lưu
 
-Cửa hàng game console viết bằng PHP thuần và MariaDB. Bản demo dành cho nhóm chạy trên Windows.
+Cửa hàng game console viết bằng PHP thuần và MariaDB, dùng cho bài tập nhóm trên Windows 64-bit.
 
-## Mở web bằng XAMPP
+## Mở web
 
-1. Cài XAMPP có PHP 8.2 trở lên. Nếu tải ZIP từ GitHub, giải nén toàn bộ trước khi chạy.
-2. Trong XAMPP Control Panel, nhấn **Start** ở dòng **MySQL**.
-3. Mở **MO-WEB.cmd** và giữ cửa sổ lệnh mở. Nếu được hỏi, kéo thư mục XAMPP hoặc tệp `php.exe` vào cửa sổ rồi nhấn Enter.
-4. Truy cập [Trạm Lưu](http://127.0.0.1:18087/).
+1. Clone kho GitHub hoặc tải **Code → Download ZIP** rồi giải nén toàn bộ.
+2. Nếu đã cài XAMPP, bật **MySQL** trong XAMPP Control Panel. Lần đầu khởi tạo dùng cổng 3306, tài khoản `root` và mật khẩu trống theo mặc định.
+3. Nhấp đúp **run.bat**. Nếu thiếu môi trường, chọn **1** để tự cài hoặc chọn thư mục XAMPP, **2** để cài riêng phần thiếu từ `tools/`. Không cần bật Apache hay nhập SQL.
+4. Trình duyệt tự mở [Trạm Lưu](http://127.0.0.1:18087/). Giữ cửa sổ lệnh mở khi dùng web. Nhấn **Enter** trong cửa sổ đó để tắt.
 
-Lần đầu chạy, chương trình tạo cơ sở dữ liệu mẫu với MySQL mặc định của XAMPP (cổng 3306, tài khoản `root`, mật khẩu trống). Để chọn lại đường dẫn, mở **CHON-XAMPP.cmd**.
+Các lần sau, mở lại **run.bat** trong cùng thư mục. Nếu dùng MySQL của XAMPP, bật MySQL trước.
 
-Xem [hướng dẫn đăng nhập](Hướng%20dẫn.txt). Chỉ dùng tài khoản mẫu trên máy cá nhân. Thanh toán QR là mô phỏng.
+## Tài khoản mẫu
+
+| Vai trò | Đăng nhập | Mật khẩu |
+|---|---|---|
+| Quản trị | `admin` | `123456` |
+| Khách hàng | `demo@example.com` | `TramLuu123` |
+
+Mỗi máy có dữ liệu riêng. Chỉ dùng cho demo cục bộ. Thanh toán QR là mô phỏng.
+
+## Chỉnh sửa
+
+Sửa trực tiếp trong `app/` và `public/`, sau đó tải lại trang. Thư mục `database/` chứa cấu trúc và dữ liệu khởi tạo. Không gửi thư mục `runtime/` vì có cấu hình, phiên đăng nhập và dữ liệu của máy.
