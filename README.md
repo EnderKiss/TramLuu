@@ -5,11 +5,10 @@ Cửa hàng game console viết bằng PHP thuần và MariaDB, dùng cho bài t
 ## Mở web
 
 1. Clone kho GitHub hoặc tải **Code → Download ZIP** rồi giải nén toàn bộ.
-2. Nếu đã cài XAMPP, bật **MySQL** trong XAMPP Control Panel. Lần đầu khởi tạo dùng cổng 3306, tài khoản `root` và mật khẩu trống theo mặc định.
-3. Nhấp đúp **run.bat**. Nếu thiếu môi trường, chọn **1** để tự cài hoặc chọn thư mục XAMPP, **2** để cài riêng phần thiếu từ `tools/`. Không cần bật Apache hay nhập SQL.
-4. Trình duyệt tự mở [Trạm Lưu](http://127.0.0.1:18087/). Giữ cửa sổ lệnh mở khi dùng web. Nhấn **Enter** trong cửa sổ đó để tắt.
+2. Nhấp đúp **run.bat**. Chương trình tự bật MySQL của XAMPP nếu cần, chờ kết nối rồi mở [Trạm Lưu](http://127.0.0.1:18087/) trên trình duyệt. Không cần mở XAMPP Control Panel, bật Apache hay nhập SQL.
+3. Giữ cửa sổ lệnh mở khi dùng web. Nhấn **Enter** để dừng web. MySQL của XAMPP vẫn chạy để các ứng dụng khác tiếp tục sử dụng. MariaDB riêng của bản demo sẽ dừng cùng web.
 
-Các lần sau, mở lại **run.bat** trong cùng thư mục. Nếu dùng MySQL của XAMPP, bật MySQL trước.
+Lần đầu dùng XAMPP, chương trình cần MySQL trên cổng 3306 với tài khoản `root` và mật khẩu trống theo mặc định. Nếu chưa tìm thấy XAMPP, chọn thư mục chứa `xampp-control.exe` theo lời nhắc rồi kiểm tra lại. Đường dẫn được lưu cho lần sau. Nếu thiếu môi trường, bạn có thể chọn cài tự động từ `tools/`.
 
 ## Tài khoản mẫu
 
