@@ -1,0 +1,89 @@
+.basket {padding-top:22px}
+.basket-hero {
+    border-radius:16px;background:linear-gradient(95deg,#12211c 5%,#12211cd9 28%,transparent 78%),url(/art/ori-wide.jpg) center 46%/cover;
+    padding:clamp(22px,2.45vw,40px);color:white;margin-bottom:24px
+}
+.basket-hero div {display:flex;gap:12px;color:#e0e9df;font-size:.9rem}
+.basket-hero div span {color:var(--signal)}
+.basket-hero h1 {display:flex;align-items:center;gap:12px 20px;margin:10px 0 0;flex-wrap:wrap;font:750 clamp(32px,3vw,48px)/1.12 "Segoe UI",sans-serif;letter-spacing:-.045em}
+.basket-hero h1 small {background:var(--signal);color:var(--store);padding:6px 10px;border-radius:7px;font:700 14px/1.2 "Segoe UI",sans-serif;letter-spacing:0}
+.basket a {text-decoration:none}
+.basket-hero a:hover,.basket-actions a:hover,.basket-game[href]:hover h3 {text-decoration:underline;text-underline-offset:4px}
+.basket-layout {display:grid;grid-template-columns:minmax(0,1.9fr) minmax(340px,1fr);align-items:start;gap:22px;--pad:clamp(16px,1.9vw,30px);font-variant-numeric:tabular-nums}
+.basket-layout :is(button,input) {font:inherit;color:inherit;border:1px solid var(--rule);border-radius:9px;background:white;min-width:0}
+.basket-layout button {cursor:pointer;font-size:.92rem;font-weight:650;min-height:42px;padding:0 16px}
+.basket-layout button:disabled {cursor:default;opacity:.48}
+.basket-layout button:enabled:hover {background:#e7efd9;color:var(--ink)}
+.basket-layout svg {width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.basket-items,.basket-summary {background:#fffef9;border:1px solid var(--rule);border-radius:16px;padding:0 var(--pad)}
+.basket-layout h2 {font-size:1.34rem;letter-spacing:-.035em;margin:0;padding:18px 0}
+.basket-row,.basket-actions {border-top:1px solid #dfe2d8;padding:20px 0;align-items:center}
+.basket-select,.basket-select label,.basket-pick {display:flex;align-items:center}
+.basket-select {justify-content:space-between;gap:8px;flex-wrap:wrap;padding:14px 0}
+.basket-select label,.basket-pick {gap:12px;min-height:44px;cursor:pointer;font-weight:700}
+.basket-select span {color:#365c42;font-size:.91rem;font-weight:650}
+.basket-items input[type=checkbox] {width:21px;height:21px;margin:0;accent-color:#285735;cursor:pointer}
+.basket-items input:disabled {cursor:not-allowed}
+.basket-pick {padding:0 9px;margin:0 -9px}
+.basket-row {display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;gap:clamp(10px,1.5vw,24px)}
+.basket-game {display:flex;align-items:center;gap:16px;overflow-wrap:anywhere}
+.basket-game img {width:76px;aspect-ratio:2/3;object-fit:cover;border-radius:7px;box-shadow:0 3px 7px #15221924}
+.basket-game h3 {margin:0;font-size:1.13rem;line-height:1.25;letter-spacing:-.025em}
+.basket-tags {display:flex;align-items:center;gap:5px 10px;flex-wrap:wrap;font-size:.83rem;margin:9px 0 5px}
+.basket-tags b {background:#e4eddc;color:#26452d;padding:3px 8px;font-size:.77rem;border-radius:5px}
+.basket-game small {color:#59675f;font-size:.87rem}
+.basket-warning {display:block;color:#a3361f;font-weight:600}
+.basket-step {display:flex;border:1px solid #c9d0c5;border-radius:10px;background:white}
+.basket-step input,.basket-step button {text-align:center;border:none;width:37px;padding:0}
+.basket-step input {appearance:textfield;font-weight:650}
+.basket-step input::-webkit-inner-spin-button,.basket-step input::-webkit-outer-spin-button {appearance:none;margin:0}
+.basket-step input:invalid {color:#ae3416;background:#fff1e7}
+.basket-step button {font-size:1.2rem}
+.row-sum {min-width:105px;text-align:right;font-size:1.04rem}
+.basket-layout .basket-remove {background:transparent;border:none;color:#627169;width:40px;padding:0;display:grid;place-items:center}
+.basket-layout .basket-remove:hover:enabled {color:#a4321e;background:#ffede8}
+.basket-actions {display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:600;font-size:.94rem}
+.basket-summary {position:sticky;top:16px;background:var(--store);color:#fcfff7;border-color:var(--store);padding-bottom:22px}
+.basket-coupon {border-block:1px solid #425249;padding:18px 0 22px;display:grid;grid-template-columns:1fr auto;gap:10px;font-size:.92rem}
+.basket-coupon div {grid-column:1/-1;display:flex;align-items:center;gap:9px;font-weight:600}
+.basket-coupon svg,.basket-saving,.basket-total dd {color:var(--signal)}
+.basket-coupon input,.basket-coupon b {color:var(--store);padding:10px 12px}
+.basket-coupon b {color:var(--signal);overflow-wrap:anywhere}
+.basket-coupon button {background:#34463d;border-color:#63756b}
+.basket-coupon input[aria-invalid=true] {border-color:#ff9d88;box-shadow:0 0 0 1px #ff9d88}
+#coupon-error {grid-column:1/-1;margin:0;color:#ffb6a4;font-weight:600;overflow-wrap:anywhere}
+#coupon-error:empty {display:none}
+.basket-summary dl {margin:20px 0;font-size:.94rem}
+.basket-summary dl div {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:12px 0}
+.basket-summary dd {margin:0;font-weight:650}
+.basket-summary dl .basket-total {border-top:1px dashed #647268;padding-top:16px;margin-top:20px;font-size:1.09rem;font-weight:650}
+.basket-total dd {font-size:clamp(22px,1.9vw,30px);letter-spacing:-.04em}
+.basket-summary .basket-proceed {width:100%;background:var(--signal);color:var(--store);border:none;min-height:52px;font-size:1.03rem;font-weight:750}
+.basket-proceed span {margin-left:8px;font-size:1.24rem}
+.basket-summary small {display:block;text-align:center;margin-top:12px;color:#cfdbd3}
+.basket-summary .basket-warning {color:#ffcfaa}
+@media(max-width:1050px){
+    .basket-layout {grid-template-columns:100%;gap:16px}
+    .basket-summary {position:static}
+}
+@media(max-width:720px){
+    .basket {padding-top:14px}
+    .basket-hero {margin-bottom:16px}
+    .basket-select {font-size:.91rem}
+    .basket-select label {gap:7px}
+    .basket-select span {font-size:.82rem}
+    .basket-row {grid-template-columns:auto minmax(0,1fr) auto auto;gap:14px 8px}
+    .basket-game {grid-column:2/4;gap:12px}
+    .basket-game img {width:65px}
+    .basket-game h3 {font-size:1rem}
+    .basket-remove {grid-area:1/4;align-self:start}
+    .row-sum {grid-column:3/5}
+    .basket-step {grid-column:1/3;justify-self:start}
+    .basket-step button {width:42px}
+    .basket-actions {justify-content:center}
+    .basket-actions button {width:100%;order:-1}
+    .basket-coupon button {padding:0 12px}
+}
+.basket-sync {color:#366246;font-size:.9rem;font-weight:600}
+.basket-actions:has([data-retry]:not([hidden])) .basket-sync {color:#9a381a}
+.basket-actions [data-retry]:not([hidden]) {order:1}

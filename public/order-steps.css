@@ -1,0 +1,12 @@
+.order-steps {--track:#d9e0d7;--done:#285735;--label:#526159;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:22px 0 0;padding:0;list-style:none}
+.ao .order-steps {--track:#384740;--done:var(--signal);--label:#b4c3ba}
+.order-steps li {position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:.88rem;text-align:center;color:var(--label)}
+.order-steps li+li:before {content:"";position:absolute;top:14px;height:2px;right:50%;width:100%;background:var(--track)}
+.order-steps b {position:relative;z-index:1;display:grid;place-items:center;border-radius:50%;background:var(--track);width:30px;height:30px}
+.order-steps .reached {color:var(--done);font-weight:650}
+.order-steps .reached b,.order-steps li.reached:before {background:var(--done);color:white}
+.ao .order-steps .reached b {color:#162214}
+.order-steps [aria-current] b {outline:2px solid var(--done);outline-offset:2px}
+@media(max-width:560px){
+    .order-steps li {font-size:.78rem;padding-inline:2px}
+}

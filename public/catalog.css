@@ -1,0 +1,98 @@
+.shop-list {padding-top:22px}
+.shop-list a {text-decoration:none}
+.shop-hero {
+    border-radius:16px;background:linear-gradient(95deg,#12211c 10%,#12211ce6 30%,#12211c14 75%),url(/art/hades-wide.jpg) 50% 37%/cover;
+    padding:clamp(22px,2.45vw,40px);color:white;margin-bottom:24px
+}
+.shop-hero div {display:flex;gap:12px;align-items:center;color:#e0e9df;font-size:.9rem}
+.shop-hero div span {color:var(--signal)}
+.shop-hero a:hover {text-decoration:underline;text-underline-offset:4px}
+.shop-hero h1 {display:flex;align-items:center;gap:12px 20px;margin:10px 0 0;flex-wrap:wrap;font:750 clamp(32px,3vw,48px)/1.12 "Segoe UI",sans-serif;letter-spacing:-.045em}
+.shop-hero h1 small {background:var(--signal);color:var(--store);padding:6px 10px;border-radius:7px;font:700 14px/1.2 "Segoe UI",sans-serif;letter-spacing:0}
+.shop-layout {display:grid;grid-template-columns:264px minmax(0,1fr);gap:clamp(18px,2vw,32px);align-items:start}
+.shop-filter {background:#fffef9;border:1px solid var(--rule);border-radius:14px;min-width:0;position:sticky;top:14px;max-height:calc(100dvh - 28px);overflow:auto;scrollbar-width:thin;scrollbar-color:#adb9ae transparent}
+.shop-filter summary {display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:700;font-size:1.06rem;padding:14px 18px;list-style:none}
+.shop-filter summary::-webkit-details-marker {display:none}
+.shop-filter summary::after {content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;margin-left:auto;transform:rotate(45deg)}
+.shop-filter[open] summary {color:var(--signal);background:var(--store);border-radius:13px 13px 0 0}
+.shop-filter[open] summary::after {transform:rotate(225deg)}
+.shop-filter .sr-actions {position:sticky;bottom:0;background:#fffef9;box-shadow:0 -8px 12px #fffef9;padding:10px 0}
+.shop-filter .shop-refine {padding-bottom:6px}
+.shop-results {min-width:0;container-type:inline-size}
+.shop-tools,.shop-pages,.active-filters,.shop-systems,.shop-views:not([hidden]) {display:flex;align-items:center}
+.shop-tools {justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.shop-tools form {margin-left:auto;min-width:0}
+.shop-tools select,.shop-pages a,.active-filters a,.shop-empty a {
+    padding:9px 13px;background:#fffef9;color:var(--ink);border:1px solid var(--rule);
+    border-radius:10px;font:600 .93rem/1.4 "Segoe UI",sans-serif;cursor:pointer;max-width:100%
+}
+.shop-tools select {min-height:46px;padding-right:8px}
+.shop-systems,.shop-views {gap:2px;border-radius:12px;background:#e6e9df;padding:4px}
+.shop-systems a,.shop-views button {
+    display:grid;place-items:center;min-height:39px;padding:6px 15px;border-radius:9px;
+    font-size:.9rem;font-weight:650;white-space:nowrap
+}
+.shop-views button {cursor:pointer;background:transparent;color:var(--ink);border:0;padding:0;width:40px}
+.shop-views svg {width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.shop-systems a:hover,.shop-views button:hover {background:#fffef9}
+.shop-systems [aria-current],.shop-views button[aria-pressed=true],.shop-pages a[aria-current] {background:var(--store);color:var(--signal)}
+.shop-list .catalog {grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6cqw,24px)}
+.shop-list .game-info {padding:clamp(11px,1.35cqw,17px)}
+.shop-list .game h3 {font-size:clamp(16px,1.6cqw,20px)}
+.shop-list .platform-tags small {font:650 .74rem/1.25 "Segoe UI",sans-serif}
+.shop-list .game:hover h3 {text-decoration:underline;text-underline-offset:4px}
+.shop-list .card-price b {font-size:clamp(14px,1.4cqw,17px)}
+.shop-list .card-price {text-wrap:balance}
+.edition-prices {display:none}
+.price-list .catalog {grid-template-columns:1fr}
+.price-list .game {display:grid;grid-template-columns:92px 1fr 1.35fr;align-items:center;gap:18px;padding:14px}
+.price-list .case {border-radius:8px}
+.price-list .game-info {padding:0}
+.price-list h3 {margin-bottom:0}
+.price-list .card-price {display:none}
+.price-list .edition-prices {display:grid;gap:6px;font-size:.9rem;color:#4b5b52}
+.edition-prices>div {display:flex;align-items:center;gap:4px 10px;justify-content:space-between;flex-wrap:wrap}
+.edition-prices b {color:#235237;white-space:nowrap;font-variant-numeric:tabular-nums}
+.shop-range {margin:32px 0 12px;text-align:center;color:#506058;font-size:.91rem}
+.shop-pages {justify-content:center;gap:7px;flex-wrap:wrap}
+.shop-pages a {display:grid;place-items:center;min-height:42px;min-width:42px}
+.active-filters {gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.active-filters a {font-size:.88rem;background:#e7f2d7;border-color:#cad9b6;overflow-wrap:anywhere;padding:7px 11px}
+.active-filters a:last-child {background:none;border-color:transparent;text-decoration:underline}
+.active-filters a:hover,.shop-pages a:hover,.shop-tools select:hover {background:var(--signal);color:var(--ink);border-color:var(--ink)}
+.shop-empty {text-align:center;padding:54px 16px;background:#fffef9;border:1px solid var(--rule);border-radius:14px}
+.shop-empty h2 {margin:12px 0 0}
+.shop-empty p {margin:8px 0 22px;color:#526259}
+.shop-empty a {display:inline-block;background:var(--signal);border-color:var(--store)}
+@media(max-width:920px) {
+    .shop-layout {grid-template-columns:minmax(0,1fr);gap:12px}
+    .shop-filter {position:static;max-height:none;overflow:visible}
+    .shop-filter summary {font-size:.95rem;padding:11px 15px}
+    .shop-filter .sr-actions {position:static}
+}
+@container (max-width:870px){.shop-results:not(.price-list) .catalog{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (max-width:700px){
+    .shop-tools {gap:10px}
+    .shop-systems {width:100%}
+    .shop-systems a {flex:auto;font-size:clamp(.78rem,3.6cqw,.9rem);padding-inline:3px}
+    .shop-tools form {flex:1}
+    .shop-tools select {width:100%}
+    .price-list .game {grid-template-columns:76px minmax(0,1fr);gap:12px}
+    .price-list .edition-prices {grid-column:1/-1;padding-top:10px;border-top:1px solid var(--rule)}
+}
+@container (max-width:580px){
+    .shop-results:not(.price-list) .catalog {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .shop-pages {gap:4px}
+    .shop-pages a {min-width:36px;min-height:40px;padding:6px}
+    .shop-tools {margin-bottom:14px}
+}
+@container(max-width:380px){.shop-pages .far-page {display:none}}
+@media(max-width:600px){
+    .shop-list {padding-top:14px}
+    .shop-hero {padding:18px 16px;margin-bottom:14px;background:linear-gradient(90deg,#12211c 25%,#12211cbb 51%,transparent 92%),url(/art/hades-wide.jpg) 18% 38%/cover}
+    .shop-hero h1 {gap:8px 12px;font-size:28px}
+    .shop-hero h1 small {font-size:12px;padding:5px 8px}
+    .shop-hero div {font-size:.84rem}
+    .shop-hero h1,.shop-hero div {text-shadow:0 1px 4px #111}
+    .shop-hero h1 small {text-shadow:none}
+}

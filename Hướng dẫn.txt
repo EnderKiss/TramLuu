@@ -1,0 +1,14 @@
+﻿MỞ TRẠM LƯU BẰNG XAMPP TRÊN WINDOWS
+
+1. Cài XAMPP có PHP 8.2 trở lên ở bất kỳ ổ đĩa nào. Giải nén toàn bộ gói web.
+2. Trong XAMPP Control Panel, nhấn Start ở dòng MySQL và chờ chuyển xanh.
+3. Nhấp đúp MO-WEB.cmd. Nếu được hỏi, kéo thư mục XAMPP (chứa xampp-control.exe)
+   hoặc tệp php.exe vào cửa sổ lệnh rồi nhấn Enter. Web sẽ nhớ đường dẫn.
+4. Giữ cửa sổ lệnh mở và vào http://127.0.0.1:18087/
+
+Nếu cần chọn lại XAMPP, nhấp đúp CHON-XAMPP.cmd.
+Không cần bật Apache, chép vào htdocs hay nhập SQL. Lần đầu web dùng MySQL
+mặc định của XAMPP (cổng 3306, root, mật khẩu trống) để tạo dữ liệu riêng.
+
+Tài khoản admin: admin
+Mật khẩu: 123456

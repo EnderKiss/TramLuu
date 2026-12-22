@@ -1,0 +1,77 @@
+.account {max-width:760px;margin:auto;overflow-wrap:anywhere}
+.account .auth-form {
+    max-width:440px;margin:3vh auto;display:grid;gap:16px;padding:clamp(18px,4vw,36px);
+    border:1px solid var(--rule);border-top:5px solid var(--ink);border-radius:12px;background:#fffef9;
+}
+.auth-form :is(h1,p) {margin:0}
+.auth-form label {display:grid;gap:6px;font-weight:650}
+.auth-form input {min-width:0;width:100%;padding:11px;border:1px solid #91988e;border-radius:7px;font:inherit;font-weight:400}
+.auth-form small {margin-top:-12px}
+.auth-form a {font-weight:650;text-underline-offset:3px}
+.auth-form [role=alert] {color:#962f22}
+.account button {font:650 1rem "Segoe UI",sans-serif;padding:12px 18px;background:var(--paper);color:var(--ink);border:1px solid var(--ink);border-radius:8px;cursor:pointer}
+.auth-form button {background:var(--signal);box-shadow:0 3px 0 var(--ink);margin-bottom:6px}
+.account button:hover {background:#e9ff9d}
+.account button:active {transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.account h2 {margin-top:36px}
+
+
+
+.account:has(.auth-form) {max-width:960px}
+.auth-form input {background:#fafaf5}
+.account .auth-form {border-top:0;box-shadow:0 12px 38px #1b242010}
+@media(min-width:760px){
+    .account:has(.auth-form) {
+        display:grid;grid-template-columns:1fr 1.1fr;background:#fffef9;border-radius:18px;overflow:hidden;
+        padding:0;margin:clamp(35px,6vw,100px) auto;border:1px solid var(--rule);box-shadow:0 12px 38px #1b242012;
+    }
+    .account:has(.auth-form)::before {content:"";background:url(/art/ori-wide.jpg) 63% center/cover}
+    .account:has([name=confirm])::before {background-image:url(/art/stray-wide.jpg)}
+    .account .auth-form {width:100%;border:none;box-shadow:none;align-self:center}
+}
+
+.account.member {
+    --space:clamp(18px,2.2vw,34px);
+    display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);
+    gap:clamp(16px,1.7vw,26px);max-width:1280px;padding-block:clamp(22px,3.5vw,62px);
+}
+.member svg {width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.member a {text-decoration:none}
+.console-list {background:#fffef9;border:1px solid var(--rule);border-radius:16px;padding:var(--space);box-shadow:0 5px 18px #12221406}
+.member h2 {display:flex;align-items:center;gap:12px;font-size:clamp(21px,1.8vw,27px);letter-spacing:-.04em;margin:0 0 14px}
+.history h2 span {background:var(--signal);font:700 15px var(--mono);padding:5px 9px;border-radius:8px}
+.console-list a {border-top:1px solid #dedfd6}
+.first-order {display:flex;align-items:center;gap:7%;padding:36px 0 12px}
+.covers {display:flex;justify-content:center;flex:0 0 38%;padding:14px 0 23px}
+.covers img {width:42%;aspect-ratio:2/3;object-fit:cover;border-radius:7px;box-shadow:0 8px 18px #14212145}
+.covers img:first-child {transform:translateY(8%) rotate(-14deg);margin-right:-23%}
+.covers img:last-child {transform:translateY(8%) rotate(14deg);margin-left:-23%}
+.covers img:nth-child(2) {z-index:1}
+.first-order h3 {margin:0;font-size:clamp(18px,1.45vw,22px);letter-spacing:-.025em}
+.first-order p {margin:7px 0 20px;color:#58645e;max-width:36ch}
+.first-order a {display:inline-flex;gap:16px;align-items:center;font-weight:700;border:1px solid var(--ink);background:var(--signal);box-shadow:0 3px var(--ink);padding:11px 16px;border-radius:9px}
+.first-order a:hover {background:#efffb4}
+.console-list {align-self:start}
+.console-list a {display:flex;align-items:center;gap:14px;padding:14px 0;font-weight:700}
+.console-list a:last-child {padding-bottom:0}
+.console-list svg {width:44px;height:44px;padding:10px;border-radius:11px;background:#e7efff;color:#2558a7}
+.console-list a:nth-of-type(2) svg {background:#212d43;color:white}
+.console-list a:last-child svg {background:#ffe5df;color:#b22b22}
+.console-list small {display:block;font-weight:400;color:#546459}
+.console-list span:last-child {margin-left:auto;font-size:20px}
+.console-list a:hover {color:#386539;background:#f4f7ec}
+@media(max-width:920px) {
+    .account.member {display:flex;flex-direction:column}
+    .console-list {display:grid;grid-template-columns:repeat(3,1fr)}
+    .console-list h2 {grid-column:1/-1}
+    .console-list a {padding:14px 0 0;gap:9px}
+    .console-list span:last-child {display:none}
+}
+@media(max-width:680px) {
+    .first-order {flex-direction:column;padding:20px 0 10px;text-align:center;gap:20px}
+    .covers {width:190px}
+    .first-order p {font-size:.95rem}
+    .console-list {display:block}
+    .console-list a {padding:12px 0}
+    .console-list span:last-child {display:block}
+}

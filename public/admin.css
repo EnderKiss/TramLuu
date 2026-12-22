@@ -1,0 +1,111 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--panel:#1a211f;--line:#333e39;--muted:#a6b1ab;--signal:#dcfa75;--gap:clamp(14px,1.5vw,24px)}
+body{margin:0;background:#0e1312;color:#f6f8f3;font:15px/1.48 "Segoe UI",sans-serif;display:grid;grid-template-columns:218px minmax(0,1fr)}
+svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--signal)}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+button,.add{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--signal);color:#121911;border:none;border-radius:8px;padding:11px 16px;font:inherit;font-weight:650;cursor:pointer;transition:background .16s}
+button:hover,.add:hover{background:#eeffb5;color:#111}
+aside{background:#141a18;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:30px 16px;position:sticky;top:0;height:100dvh;overflow:auto;gap:32px}
+aside a,aside button{display:flex;align-items:center;gap:14px;border-radius:9px;background:none;padding:13px 16px;color:#c4ccc6;font-weight:600}
+.logo{font-size:26px;letter-spacing:-1.4px;font-weight:900;color:white;padding:0 10px;gap:10px}
+.logo svg{width:30px;height:30px;color:var(--signal)}
+nav{display:grid;gap:6px}
+.tools{margin-top:auto;border-top:1px solid var(--line);padding-top:12px}
+aside button{width:100%;justify-content:start}
+aside button:hover,aside a:hover{background:#26302b;color:white}
+nav [aria-current]{background:var(--signal);color:#101810}
+main{width:100%;min-width:0;max-width:1580px;margin:auto;padding:clamp(16px,2.6vw,44px);align-self:start;margin-block:0}
+header,h2,.record{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin-bottom:var(--gap);flex-wrap:wrap}
+header small{font:bold 12px Consolas,monospace;letter-spacing:1.4px;color:var(--signal)}
+h1{font-size:clamp(30px,3vw,52px);letter-spacing:-.045em;line-height:1.15;margin:6px 0}
+.hero{border-radius:16px;padding:clamp(22px,2.5vw,42px);background:linear-gradient(95deg,#101715 0%,#101715ea 20%,transparent 72%),url(/art/hades-wide.jpg) center 38%/cover;border:1px solid var(--line);flex-direction:column;align-items:start;gap:20px}
+.hero h1{font-size:clamp(38px,4vw,66px)}
+h2{margin:0 0 12px;font-size:20px;letter-spacing:-.4px;flex-wrap:wrap}
+h2 a{font-size:13px;font-weight:600;color:var(--signal);letter-spacing:0}
+.ad-card,.ad-line:not(.ad-variant){padding:var(--gap);border:1px solid var(--line);border-radius:12px;background:var(--panel);min-width:0}
+.stats,.dash,.ad-grid{display:grid;gap:var(--gap);grid-template-columns:repeat(2,minmax(0,1fr))}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:var(--gap)}
+.stats a{font-size:14px;color:#c2ccc5;position:relative;transition:border-color .2s}
+.stats a:hover{border-color:var(--signal)}
+.stats svg{color:var(--signal);float:right}
+.stats strong{display:block;font-size:clamp(22px,2vw,36px);margin-top:9px;color:white;letter-spacing:-.04em;overflow-wrap:anywhere}
+.stats a:nth-child(2) svg,.system:nth-of-type(2){--accent:#8ddafc;color:#8ddafc}
+.stats a:nth-child(3) svg,.system:nth-of-type(3){--accent:#ffa982;color:#ffa982}
+.stats a:nth-child(4) svg{color:#cba7ff}
+.dash{grid-template-columns:1.25fr 1fr}
+.stock{grid-row:span 2}
+.record{border-top:1px solid var(--line);padding:13px 0;flex-wrap:wrap}
+.record:last-child{padding-bottom:0}
+.record img{width:40px;height:54px;border-radius:5px;object-fit:cover}
+.stock .record div{flex:1;min-width:90px}
+.record div:last-child{text-align:right}
+.record span{color:#ffc28e;background:#392f25;border-radius:6px;font-size:13px;padding:4px 9px}
+.record small,article small{display:block;margin-top:4px;color:var(--muted)}
+.system{display:block;margin-top:15px;font-size:14px}
+.dash .system{color:inherit}
+.system:hover{text-decoration:underline}
+.system b{float:right}
+meter{width:100%;height:14px;display:block;margin-top:3px}
+meter::-webkit-meter-bar{background:#34403a;border:0}
+meter::-webkit-meter-optimum-value{background:var(--accent,var(--signal));border-radius:6px}
+p{color:var(--muted)}
+[role=status],[role=alert]{padding:14px;border-radius:10px;background:#243124;color:var(--signal)}
+[role=alert]{background:#411e23;color:#ffb7aa}
+.ad-row{display:flex;align-items:end;flex-wrap:wrap;gap:14px}
+.ad-line,article{margin-bottom:12px}
+form.ad-line:first-of-type{border-color:#78894d;margin-bottom:24px}
+label{display:block;min-width:0;font-weight:600;font-size:14px}
+.ad-line label{flex:1 1 150px}
+input:not([type=checkbox]),textarea,select{display:block;min-width:0;width:100%;font:400 15px/1.45 "Segoe UI",sans-serif;padding:10px 12px;border:1px solid #435049;border-radius:8px;background:#101614;color:white;margin-top:5px}
+input[type=checkbox]{accent-color:var(--signal);width:17px;height:17px;vertical-align:middle}
+label:has([type=checkbox]){padding:10px 0;cursor:pointer}
+fieldset{border:1px solid var(--line);border-radius:10px;margin:18px 0;min-width:0}
+fieldset label{background:#26312b;border-radius:7px;padding-inline:10px!important}
+fieldset label:has(:checked){color:var(--signal)}
+.ad-edit{display:flex;gap:var(--gap);margin-bottom:16px;align-items:center}
+.ad-grid{min-width:0;flex:1;width:100%}
+#cover{width:112px;height:165px;object-fit:cover;border-radius:9px}
+.ad-variant output:not(:empty){display:block;color:var(--signal);margin-top:4px;font-size:.9rem}
+.ad-variant{display:grid;grid-template-columns:2fr 1fr 1fr;align-items:center;gap:16px;border-top:1px solid var(--line);padding-top:10px}
+.ad-card>button{margin-top:10px}
+article{overflow-wrap:anywhere}
+@media(max-width:1150px){
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+body{grid-template-columns:190px minmax(0,1fr)}
+aside{padding-inline:9px}
+}
+@media(max-width:920px){
+body{display:block}
+aside{position:static;height:auto;display:grid;grid-template-columns:auto 1fr;gap:14px;padding:15px}
+.tools{grid-area:1/2;display:flex;justify-content:end;margin:0;padding:0;border:0}
+aside a,aside button{padding:9px;gap:6px;font-size:14px}
+nav{grid-column:1/-1;grid-template-columns:repeat(3,1fr)}
+nav a{justify-content:center}
+}
+@media(max-width:700px){
+.ad-edit{flex-direction:column}
+.dash,.ad-grid{grid-template-columns:minmax(0,1fr)}
+.ad-variant{grid-template-columns:1fr 1fr}
+.ad-variant b{grid-column:span 2}
+.hero{background-position:60% center}
+.tools a,.tools button{font-size:0;gap:0}
+.logo{font-size:22px;padding:0}
+nav a{flex-direction:column;font-size:12px;padding:7px 3px}
+.stats a{font-size:13px;padding:12px}
+.stats svg{float:none;display:block;margin-bottom:6px}
+h2{font-size:18px}
+.ad-line label{flex-basis:100%}
+.hero .add{font-size:13px}
+.hero{background-image:linear-gradient(90deg,#101715ed,#10171533),url(/art/hades-wide.jpg)}
+}
+
+@media(max-width:920px) {
+    aside nav {grid-template-columns:repeat(4,minmax(0,1fr))}
+    aside nav a {text-align:center}
+}
+@media(max-width:359px) {
+    aside nav a {font-size:11px;overflow-wrap:anywhere}
+}

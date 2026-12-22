@@ -1,0 +1,32 @@
+.game-tile {position:relative;min-width:0;display:grid;grid-template-columns:minmax(0,1fr)}
+.fav-heart,.fav-link {display:grid;place-items:center;width:40px;height:40px;color:white}
+.fav-link {position:relative;flex:none;border-radius:10px}
+.fav-link:hover,.fav-link[aria-current] {color:var(--signal);background:#314038}
+.fav-link svg,.fav-heart svg,.wish-empty svg {width:23px;height:23px;stroke:currentColor;stroke-width:1.85;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fav-link b {position:absolute;right:-3px;top:-1px;background:var(--signal);color:var(--ink);min-width:17px;line-height:17px;font-size:11px;text-align:center;padding-inline:4px;border-radius:12px}
+.fav-heart {position:absolute;z-index:2;top:10px;right:10px;background:#111e1bd9;border:1px solid #ffffff80;border-radius:50%;cursor:pointer;padding:0;box-shadow:0 2px 6px #0c161934}
+.fav-heart svg {width:21px;height:21px}
+.fav-heart:hover {background:#32443d}
+.fav-heart[aria-pressed=true] {background:#fffef9;color:#d33350;border-color:#fff}
+.fav-heart[aria-pressed=true] svg {fill:currentColor}
+.fav-heart:disabled {cursor:progress}
+.fav-heart:focus-visible {outline:3px solid var(--signal)}
+.images .fav-heart {left:15px;top:15px;width:42px;height:42px}
+.price-list .fav-heart {left:19px;top:19px;width:34px;height:34px}
+.fav-toast {position:fixed;z-index:90;left:50%;bottom:22px;transform:translateX(-50%);width:max-content;max-width:92vw;padding:12px 18px;color:white;border-radius:12px;background:var(--store);box-shadow:0 5px 20px #11241b38;overflow-wrap:anywhere}
+.fav-toast:empty {display:none}
+.fav-toast a {color:var(--signal);margin-left:12px;white-space:nowrap;font-weight:650}
+@media(max-width:480px){
+    .fav-link {width:34px}
+    .bar-actions {gap:5px}
+    .fav-heart {top:7px;right:7px;width:36px;height:36px}
+}
+@media(max-width:375px){
+    .bar .brand {font-size:19px;gap:5px}
+    .bar .save-icon {transform:scale(.82);margin-inline:-3px}
+    .bar .user-short,.bar .user-full {display:none}
+    .bar .user-link {font-size:.79rem}
+}
+@media(max-width:610px) {
+    .bar .user-short {max-width:clamp(38px,calc(94vw - 312px),100px)}
+}

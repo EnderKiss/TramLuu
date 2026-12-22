@@ -1,0 +1,109 @@
+.tl-detail {overflow-wrap:anywhere;padding-top:22px}
+.tl-detail [hidden] {display:none!important}
+.tl-detail .crumbs {display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;color:#65736b;font-size:.92rem}
+.crumbs a,.genres a,.tl-tabs a,.shelf-heading a {text-decoration:none}
+.crumbs span {font-weight:600;color:var(--store)}
+.crumbs a:hover,.shelf-heading a:hover {text-decoration:underline}
+.tl-detail .product {display:grid;grid-template-columns:42% minmax(0,1fr);gap:clamp(26px,4vw,64px);margin:20px 0 36px}
+.tl-detail .images {position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;background:#101d19;border-radius:18px;padding:34px 20px}
+.tl-detail div.product div.images img.tl-backdrop {position:absolute;z-index:-2;width:100%;height:100%;max-height:none;object-fit:cover;opacity:.65;filter:blur(22px);transform:scale(1.2)}
+.tl-detail div.product div.images img.tl-backdrop.key-art {filter:none;opacity:.7;transform:none}
+.images:after {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#091410bc,transparent 68%)}
+.zoom-cover {width:min(71%,348px);border:0;padding:0;background:none;cursor:zoom-in}
+.tl-cover {display:block;width:100%;aspect-ratio:2/3;border-radius:8px;box-shadow:0 24px 34px #0008,0 0 0 1px #ffffff48}
+.zoom-cover svg,.quantity svg {height:22px;width:22px;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.zoom-cover svg,.cover-preview button {position:absolute;top:15px;right:15px;color:white;width:42px;height:42px;padding:10px;border-radius:50%;background:#12211dd9;border:1px solid #ffffff60}
+.zoom-cover:hover svg {color:var(--signal)}
+.cover-preview {border:0;padding:0;overflow:hidden;background:none}
+.cover-preview img {display:block;max-height:88dvh;max-width:90vw;border-radius:10px}
+.cover-preview button {font:26px/1 "Segoe UI",sans-serif;padding:0;cursor:pointer}
+.cover-preview::backdrop {background:#091410e8}
+.product-info {align-self:center;min-width:0}
+.tl-detail .genres {display:flex;flex-wrap:wrap;gap:7px}
+.genres a {display:flex;align-items:center;gap:6px;background:#e4ebdf;color:#26472d;padding:6px 10px;border-radius:8px;font-size:.86rem;font-weight:600}
+.genres .genre-icon {width:17px;height:17px}
+.genres a:hover {background:var(--signal)}
+.product-info h1 {margin:10px 0;font:750 clamp(32px,3.25vw,54px)/1.12 "Segoe UI",sans-serif;letter-spacing:-.045em;text-wrap:balance}
+.intro p {line-height:1.62;color:#47574f;margin:10px 0 20px;max-width:70ch}
+.tl-buy,#additional-information {background:#fffef9;border:1px solid var(--rule);border-radius:16px;padding:clamp(18px,1.9vw,30px)}
+.price-line {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;padding-bottom:16px;border-bottom:1px solid #dfe4da}
+.tl-detail .price {font-size:clamp(21px,2.1vw,32px);font-weight:750;margin:0;font-variant-numeric:tabular-nums;letter-spacing:-.045em;line-height:1.2;text-wrap:balance}
+.price-line span {font-size:.92rem;color:#506254}
+.cart fieldset {padding:0;margin:16px 0 0;min-width:0;border:0}
+.cart legend {font-size:.94rem;font-weight:700;margin-bottom:8px;padding:0}
+.cart fieldset>div,.tl-tabs {display:flex;gap:9px;flex-wrap:wrap}
+.cart fieldset label {position:relative;cursor:pointer}
+.cart fieldset input {position:absolute;opacity:0;width:1px;height:1px}
+.cart fieldset input:focus-visible+span {outline:3px solid #19786d;outline-offset:2px}
+.system-picker span,.tl-tabs a {display:flex;align-items:center;justify-content:center;padding:9px 16px;border-radius:9px;font-size:.94rem;font-weight:650;min-height:43px}
+.system-picker span {background:#ebeee6}
+.system-picker :checked+span,.tl-tabs a[aria-current=true] {background:var(--store);color:var(--signal)}
+.enhanced .fallback-platform {display:none}
+.edition-picker label {flex:1 1 164px;min-width:0}
+.edition-copy {display:grid;position:relative;padding:13px 15px;gap:3px;border:1px solid #bbc6ba;border-radius:11px;height:100%;background:white}
+.edition-copy strong {padding-right:20px;font-size:.94rem}
+.edition-copy b {color:#275b3c;font-size:1.09rem}
+.edition-copy small {color:#53645a}
+.edition-copy:after {position:absolute;content:"";top:15px;right:12px;width:14px;height:14px;border-radius:50%;border:1px solid #89978a}
+.edition-picker :checked+span {background:#f0f8d9;border-color:#36543c;box-shadow:inset 0 0 0 1px #36543c}
+.edition-picker :checked+span:after {background:#2c5034;box-shadow:inset 0 0 0 3px white;border-color:#36543c}
+.edition-picker :disabled+span {background:#efefea;opacity:.76;cursor:not-allowed}
+.cart fieldset label:hover input:enabled:not(:checked)+span,.tl-tabs a:not([aria-current=true]):hover {background:#eaf4d1}
+.quantity,.stepper {display:flex;align-items:center}
+.quantity {gap:14px;margin-top:22px;flex-wrap:wrap}
+.stepper {border:1px solid #b7c2b8;border-radius:10px;background:white}
+.stepper button,.stepper input {border:none;width:42px;height:46px;background:transparent;text-align:center;color:inherit;font:650 1rem "Segoe UI",sans-serif}
+.stepper button {font-size:21px;cursor:pointer}
+.stepper button:disabled {color:#98a29c;cursor:default}
+.stepper input {appearance:textfield}
+.stepper input::-webkit-inner-spin-button,.stepper input::-webkit-outer-spin-button {appearance:none;margin:0}
+.tl-detail .cart button.button.alt {flex:1 1 185px;display:flex;gap:10px;align-items:center;justify-content:center;min-height:49px;background:var(--signal);color:var(--store);border:1px solid var(--store);border-radius:10px;font-weight:700;box-shadow:0 3px var(--store)}
+.tl-detail .cart button.button.alt:disabled {background:#e5e9df;color:#56635a;border-color:#d8dfd4;box-shadow:none;cursor:not-allowed}
+.tl-detail .cart button.button.alt:enabled:hover {background:#c7ef55}
+.cart-shortcut {display:block;width:fit-content;margin:16px auto 0;font-weight:600}
+.tl-tabs {gap:2px;padding:4px;background:#e6e9df;width:fit-content;border-radius:12px}
+.tl-detail>section {scroll-margin-top:88px}
+#additional-information:not([hidden]) {display:grid;grid-template-columns:1.25fr 1fr;gap:4%;margin-top:20px;align-items:center}
+#additional-information h2 {font-size:1.35rem;margin:0 0 10px}
+#additional-information p {margin:0;line-height:1.75;color:#44554a}
+.tl-detail table {width:100%;border-collapse:collapse;text-align:left;font-size:.95rem}
+.tl-detail :is(th,td) {padding:12px 0}
+.tl-detail tr+tr {border-top:1px solid var(--rule)}
+.tl-detail th {width:35%;padding-right:10px}
+.tl-detail .shelf-heading {justify-content:space-between;gap:10px;margin:36px 0 18px}
+.shelf-heading h2 {font-size:clamp(22px,2.1vw,34px);letter-spacing:-.045em;margin:0}
+.shelf-heading h2:before {content:"";display:inline-block;width:.19em;height:.8em;background:#52764e;box-shadow:.12em .1em var(--signal);margin-right:.48em}
+.shelf-heading a {font-size:.92rem;font-weight:650}
+.tl-detail .catalog {grid-template-columns:repeat(4,minmax(0,1fr))}
+.platform-tags small {font:650 .74rem/1.25 "Segoe UI",sans-serif}
+@media(max-width:980px){
+    .tl-detail .product {grid-template-columns:38% minmax(0,1fr);gap:20px}
+    .zoom-cover {width:92%}
+    .edition-picker label {flex-basis:146px}
+    .edition-copy {padding:10px}
+    .edition-copy strong {font-size:.87rem}
+}
+@media(max-width:760px){
+    .tl-detail .product,#additional-information:not([hidden]) {grid-template-columns:minmax(0,1fr);gap:20px}
+    .tl-detail .product {margin:15px 0 22px}
+    .tl-detail .images {padding:18px}
+    .zoom-cover {width:clamp(134px,37vw,195px)}
+    .tl-detail .catalog {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .product-info h1 {font-size:clamp(29px,7vw,38px)}
+    .intro p {font-size:.95rem;margin:6px 0 15px}
+    .tl-buy {padding:14px}
+    .price-line {padding-bottom:12px}
+    .edition-picker label {flex-basis:128px}
+    .edition-copy strong {padding-right:0}
+    .edition-copy:after {top:auto;bottom:13px;right:9px}
+    .tl-tabs {width:100%}
+    .tl-tabs a {flex:auto;padding-inline:5px;font-size:.9rem}
+    .quantity {gap:10px;margin-top:16px}
+    .stepper button,.stepper input {width:34px}
+    .tl-detail .cart button.button.alt {padding:10px;font-size:.94rem}
+}
+@media(max-width:375px){
+    .stepper {width:100%;justify-content:space-between}
+    .stepper button {width:48px}
+    .shelf-heading a {font-size:.8rem}
+}

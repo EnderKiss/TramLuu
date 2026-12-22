@@ -1,0 +1,84 @@
+.member-tools {display:contents}
+.member-tools dialog {width:min(450px,94vw);max-height:90dvh;padding:clamp(18px,4vw,30px);border:1px solid var(--rule);border-radius:18px;background:#fffef9;color:var(--ink);box-shadow:0 20px 70px #101d1b40}
+.member-tools dialog::backdrop {background:#101d1ba8}
+.member-tools dialog h2 {padding-right:44px;margin:0 0 22px;min-height:36px}
+.member-tools .ms-close {position:absolute;right:12px;top:12px;width:44px;height:44px;padding:0;font-size:26px;border:0}
+.member-tools form {display:grid;gap:16px;margin:0;grid-template-columns:minmax(0,1fr)}
+.member-tools label {font-weight:650}
+.member-tools #ms-profile {width:min(640px,94vw)}
+.delivery-defaults {display:grid;gap:12px;min-width:0;margin:4px 0 0;padding:0;border:0}
+.delivery-defaults legend {padding:14px 0 4px;border-top:1px solid var(--rule);width:100%;font-size:1.1rem;font-weight:700}
+.member-tools small {display:block;font-weight:400;color:#526159}
+.member-tools input:not([type=hidden]) {display:block;margin-top:6px;width:100%;min-width:0;padding:11px;font:400 1rem/1.4 "Segoe UI",sans-serif;border:1px solid #929e95;border-radius:10px;background:white;color:inherit}
+.member-tools input::file-selector-button {padding:7px 10px;border:0;border-radius:6px;background:var(--ink);color:white;cursor:pointer}
+.member-tools img {width:112px;height:112px;object-fit:cover;border-radius:50%;justify-self:center;border:3px solid var(--signal)}
+.member-tools .ms-save {background:var(--signal);box-shadow:0 3px 0 var(--ink);margin:4px 0}
+.member-tools .ms-remove {margin-top:10px;border-color:transparent;color:#942918}
+.member-tools .ms-remove:hover,.member-tools [role=alert] {color:#942918;background:#ffe6de}
+.member-tools [role=alert] {border-radius:10px;padding:12px}
+.member-tools :focus-visible {outline:3px solid #19786d;outline-offset:3px}
+.profile-message {grid-column:1/-1;margin:0;background:#e5f3d3;color:#285735;padding:12px 18px;border-radius:10px;font-weight:600}
+.profile {
+    grid-column:1/-1;display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;
+    gap:16px clamp(18px,2vw,32px);padding:var(--space);border-radius:16px;color:white;
+    background:linear-gradient(90deg,#11221dfc 3%,#10221de8 28%,#10221d80 56%,#10221d05 90%),url(/art/stray-wide.jpg) center 48%/cover
+}
+.profile .monogram {
+    grid-row:1/3;position:relative;display:grid;place-items:center;width:clamp(90px,8vw,120px);aspect-ratio:1;
+    border-radius:50%;border:3px solid #faffeb;box-shadow:0 0 0 5px #ffffff26;background:var(--signal);
+    font:750 clamp(30px,3vw,42px) "Segoe UI",sans-serif;padding:0
+}
+.monogram img {position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.monogram span {position:absolute;right:-4px;bottom:-4px;display:grid;place-items:center;border-radius:50%;background:var(--store);color:white;border:2px solid white;width:38px;height:38px}
+.monogram:hover span {color:var(--signal)}
+.identity {max-width:70%;text-shadow:0 1px 4px #0008}
+.identity p {margin:0;color:var(--signal);font-size:.94rem;font-weight:650}
+.identity h1 {font:750 clamp(28px,3vw,46px)/1.16 "Segoe UI",sans-serif;letter-spacing:-.04em;margin:4px 0}
+.profile-actions {grid-area:2/2;display:flex;gap:10px;flex-wrap:wrap}
+.profile form {grid-area:1/3;align-self:start}
+.profile-actions button,.profile form button {
+    display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;background:#15241ed9;
+    border-color:#ffffff70;color:white;font-size:.94rem;padding:10px 15px;border-radius:9px
+}
+.profile-actions button:first-child {background:var(--signal);border-color:transparent;color:var(--store)}
+.profile-actions button:hover,.profile form button:hover {background:#edffb6;color:var(--store)}
+.member-side {display:grid;gap:16px;align-self:start;min-width:0;grid-template-columns:minmax(0,1fr)}
+.member-shipping {background:#fffef9;padding:var(--space);border:1px solid var(--rule);border-radius:16px}
+.member-shipping h2,.member-tools dialog h2 {padding-bottom:15px;border-bottom:1px solid var(--rule)}
+.member-shipping svg,.member-tools h2 svg {color:#365c42;flex:none;width:23px;height:23px}
+.member-shipping strong {display:block;font-size:1.08rem;margin-bottom:3px}
+.member-shipping p {margin:6px 0 18px;color:#536359}
+.member-shipping button {display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;background:#edf3e4;color:#25442d;border:1px solid #ccdac4;min-height:44px;font-size:.94rem}
+.member-tools dialog h2 {font-family:"Segoe UI",sans-serif}
+.member-tools .ms-close {top:18px;right:18px;border-radius:50%;background:#eff1e8}
+.member-tools .ms-save {min-height:46px}
+.member-tools .ms-save:hover {background:#c8ee51}
+@media(min-width:681px) {
+    #ms-profile form {grid-template-columns:repeat(2,minmax(0,1fr))}
+    #ms-profile :is(fieldset,#email-password,.ms-save) {grid-column:1/-1}
+}
+@media(max-width:920px) {
+    .member-side {display:contents}
+    .profile-message {order:-3}
+    .profile {order:-2}
+    .member-shipping {order:-1}
+    .console-list {width:100%}
+    .identity {max-width:none}
+}
+@media(max-width:680px) {
+    .profile {
+        grid-template-columns:auto minmax(0,1fr);gap:18px 14px;background-position:65% center;
+        background-image:linear-gradient(0deg,#0c1918fa 12%,#0c1918d9 55%,#101d1b30),url(/art/stray-wide.jpg)
+    }
+    .profile form {grid-area:1/1/2/-1;justify-self:end}
+    .profile form button {font-size:.85rem;padding:8px 11px}
+    .profile .monogram {grid-area:2/1;width:68px;border-width:2px;font-size:24px}
+    .monogram span {width:31px;height:31px}
+    .monogram svg {width:17px;height:17px}
+    .identity {grid-area:2/2;font-size:.87rem}
+    .identity h1 {font-size:clamp(21px,5.8vw,28px)}
+    .profile-actions {grid-area:3/1/4/-1;display:grid;grid-template-columns:1fr 1.2fr;gap:8px}
+    .profile-actions button {padding:8px 4px;font-size:.87rem;gap:5px}
+    .profile-actions svg {width:17px;flex:none}
+    .member-tools .ms-close {top:11px;right:11px}
+}

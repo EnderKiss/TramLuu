@@ -1,0 +1,22 @@
+.sale-badge,.price-line .sale-badge,.checkout-price .sale-badge {
+    display:inline-block;vertical-align:middle;margin:0;padding:3px 7px;border-radius:6px;
+    background:#bd3826;color:#fff;font:750 .8rem/1.25 "Segoe UI",sans-serif;white-space:nowrap
+}
+.case .sale-badge {
+    position:absolute;z-index:1;left:0;top:12px;padding:5px 10px;border-radius:0 6px 6px 0;
+    box-shadow:0 2px 6px #0003;font-size:.9rem
+}
+.price-list .case .sale-badge {top:45px;padding:3px 7px;font-size:.8rem}
+.card-price del,.edition-prices del,.edition-copy del,.sale-line del {
+    color:#646c63;font-weight:500;font-size:.85rem;text-decoration-thickness:1px
+}
+.card-price del {display:block;margin-bottom:2px}
+.game .card-price del ~ b,.game .edition-prices b:has(del),.edition-copy del + b,
+.tl-detail div.product .sale-line + p.price {color:#ad3422}
+.edition-prices b:has(del) {white-space:normal;text-align:right}
+.sale-line:not([hidden]) {display:flex;align-items:center;gap:5px 10px;flex-wrap:wrap;margin-bottom:5px}
+.sale-line del {font-size:1rem}
+.campaign-buy small:has(del) {flex-wrap:wrap;gap:4px}
+.campaign-buy del,.poster del,.checkout-price del {color:#e5e8e2;font-size:.85em;font-weight:500}
+.basket-game del {color:#686e66}
+.basket-game .sale-badge,.checkout-price .sale-badge {font-size:.73rem;padding:2px 5px}

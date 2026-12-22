@@ -1,0 +1,52 @@
+.checkout .basket-layout {grid-template-columns:minmax(0,1.6fr) minmax(380px,1fr)}
+.checkout-error {background:#ffede5;color:#902f19;padding:14px 18px;border-radius:12px;font-weight:600}
+.checkout .basket-items section {padding-bottom:22px}
+.checkout .basket-items section+section {border-top:1px solid var(--rule)}
+.checkout h2 {display:flex;align-items:center;gap:10px}
+.checkout h2 svg {color:#356246;width:23px;height:23px}
+.checkout-contact {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.checkout label {display:block;font-weight:600;font-size:.94rem}
+.checkout .basket-items :is(input,textarea,select) {
+    width:100%;min-width:0;margin-top:6px;border:1px solid #b8c2b6;border-radius:9px;
+    color:var(--ink);padding:10px 12px;font:400 1rem/1.45 "Segoe UI",sans-serif
+}
+.checkout .basket-items :is(input,textarea) {display:block;min-height:46px;resize:vertical}
+.checkout .basket-items :is(input,textarea,select):focus {outline:3px solid #cde6bc;outline-offset:0;border-color:#366246}
+.checkout .basket-items input:disabled {background:#eeefe9;color:#58645b}
+.checkout-note {margin-top:14px}
+.checkout-note span {color:#59675f;font-weight:400}
+.checkout-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:18px 0}
+.checkout-heading h2 {padding:0}
+.checkout-heading a {color:var(--signal);font-size:.89rem;font-weight:600}
+.checkout-heading a:hover {text-decoration:underline;text-underline-offset:4px}
+.checkout-list {list-style:none;padding:0;margin:0;border-block:1px solid #425249}
+.checkout-list li {display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:14px;align-items:center;padding:15px 0;font-size:.96rem;line-height:1.35;overflow-wrap:anywhere}
+.checkout-list li+li {border-top:1px solid #34463d}
+.checkout-list img {display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:5px}
+.checkout-list span {display:block;margin-top:5px;color:#c8d6cd;font-weight:400;font-size:.84rem}
+.checkout-price {text-align:right;font-weight:650}
+.checkout .basket-summary {overflow-wrap:anywhere}
+.checkout .checkout-method {display:flex;gap:10px;align-items:center;background:#293b31;border:1px solid #52664c;padding:13px;border-radius:10px;margin-bottom:16px}
+.checkout-method input {width:17px;height:17px;margin:0;accent-color:var(--signal);flex:none}
+@media(max-width:950px) {
+    .checkout .basket-layout {grid-template-columns:100%}
+}
+@media(max-width:680px) {
+    .checkout-contact {grid-template-columns:100%}
+    .checkout h2 {font-size:1.16rem}
+    .checkout .basket-hero h1 {gap:10px;font-size:clamp(26px,7.8vw,32px)}
+}
+@media(max-width:480px) {
+    .checkout-list li {grid-template-columns:56px minmax(0,1fr);gap:6px 12px}
+    .checkout-list img {grid-row:1/3}
+    .checkout-price {display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse;flex-wrap:wrap}
+    .checkout-price span {margin:0}
+}
+.payment-picker {border:0;min-width:0;margin:0 0 18px;padding:0}
+.payment-picker legend {font-size:1rem;font-weight:650;margin-bottom:10px;padding:0}
+.payment-picker .checkout-method {margin:0 0 8px;background:#202d27;border-color:#45564d;cursor:pointer}
+.payment-picker .checkout-method:has(:checked) {background:#30402e;border-color:var(--signal)}
+.payment-picker .checkout-method svg {margin-left:auto}
+.payment-picker em,.qr-payment h2 span {font:700 .75rem "Segoe UI",sans-serif;letter-spacing:0;border-radius:6px;display:inline-block;background:#ffedbe;color:#774700;padding:4px 7px}
+.payment-picker p {display:none;font-size:.875rem;color:#d1dbd5;margin:10px 0 0}
+.payment-picker:has([value=qr_demo]:checked) p {display:block}

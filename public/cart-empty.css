@@ -1,0 +1,28 @@
+.basket-empty {
+    display:flex;align-items:center;justify-content:center;gap:clamp(32px,6vw,100px);
+    padding:clamp(36px,5vw,76px) 20px;background:#fffef9;color:var(--ink);
+    border:1px solid var(--rule);border-radius:16px
+}
+.basket-empty .be-covers {display:grid;place-items:center;flex:none;width:clamp(200px,26vw,340px);padding-block:15px}
+.basket-empty img {
+    grid-area:1/1;width:43%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;
+    border:3px solid #fffef9;box-shadow:0 9px 19px #13251e38
+}
+.basket-empty img:first-child {transform:translate(-52%,6%) rotate(-14deg)}
+.basket-empty img:last-child {transform:translate(52%,6%) rotate(14deg)}
+.basket-empty img:nth-child(2) {z-index:1;transform:translateY(-5%)}
+.basket-empty h2 {margin:0 0 22px;font:750 clamp(25px,2.5vw,40px)/1.15 var(--display);letter-spacing:-.04em}
+.basket-empty a {display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:650;text-decoration:none}
+.basket-empty .be-shop {
+    gap:14px;padding:12px 20px;background:var(--signal);border:1px solid var(--ink);
+    border-radius:12px;box-shadow:0 3px 0 var(--ink)
+}
+.basket-empty .be-shop:hover {background:#c9ee59}
+.basket-empty .be-shop:active {transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.basket-empty nav {display:flex;flex-wrap:wrap;gap:0 18px;margin-top:12px;font-size:.93rem}
+.basket-empty nav a:hover {text-decoration:underline;text-underline-offset:4px}
+.basket-empty a:focus-visible {outline:3px solid #19786d;outline-offset:4px}
+@media(max-width:700px) {
+    .basket-empty {flex-direction:column;text-align:center;gap:24px;padding:30px 14px 16px}
+    .basket-empty nav {justify-content:center;column-gap:14px}
+}

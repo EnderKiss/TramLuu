@@ -1,0 +1,12 @@
+/runtime/
+.env
+.env.*
+*.log
+*.zip
+*.rar
+*.pem
+*.key
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini

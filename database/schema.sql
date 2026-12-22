@@ -1,0 +1,103 @@
+CREATE TABLE games (
+    sale_percent TINYINT UNSIGNED NOT NULL DEFAULT 0 CHECK (sale_percent <= 99),
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    sku VARCHAR(100) NOT NULL UNIQUE,
+    slug VARCHAR(200) NOT NULL UNIQUE,
+    name VARCHAR(255) NOT NULL,
+    description TEXT NOT NULL,
+    image VARCHAR(512) NOT NULL,
+    active BOOLEAN NOT NULL DEFAULT 1
+) ENGINE=InnoDB;
+CREATE TABLE variants (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    game_id INT UNSIGNED NOT NULL REFERENCES games(id),
+    platform ENUM('ps4','ps5','switch') NOT NULL,
+    quality VARCHAR(100) NOT NULL,
+    price BIGINT UNSIGNED NOT NULL,
+    stock INT UNSIGNED NOT NULL,
+    UNIQUE (game_id,platform,quality),
+    INDEX (platform,price)
+) ENGINE=InnoDB;
+CREATE TABLE genres (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    slug VARCHAR(150) UNIQUE NOT NULL,
+    name VARCHAR(150) UNIQUE NOT NULL
+) ENGINE=InnoDB;
+CREATE TABLE game_genres (
+    game_id INT UNSIGNED NOT NULL REFERENCES games(id),
+    genre_id INT UNSIGNED NOT NULL REFERENCES genres(id),
+    PRIMARY KEY (game_id,genre_id)
+) ENGINE=InnoDB;
+CREATE TABLE coupons (
+    code VARCHAR(40) PRIMARY KEY,
+    amount INT UNSIGNED NOT NULL,
+    percent_off BOOLEAN NOT NULL DEFAULT 0,
+    active BOOLEAN NOT NULL DEFAULT 1
+) ENGINE=InnoDB;
+CREATE TABLE customers (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(120) NOT NULL,
+    email VARCHAR(190) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    avatar MEDIUMBLOB NULL,
+    phone VARCHAR(20) NOT NULL DEFAULT '',
+    address_1 VARCHAR(170) NOT NULL DEFAULT '',
+    city VARCHAR(75) NOT NULL DEFAULT '',
+    ward VARCHAR(75) NOT NULL DEFAULT '',
+    auth_version INT UNSIGNED NOT NULL DEFAULT 0,
+    is_locked TINYINT(1) NOT NULL DEFAULT 0,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+CREATE TABLE orders (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    customer_id INT UNSIGNED NULL REFERENCES customers(id),
+    token VARCHAR(128) UNIQUE NOT NULL,
+    customer VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    phone VARCHAR(40) NOT NULL,
+    address TEXT NOT NULL,
+    note TEXT NOT NULL DEFAULT '',
+    shipping BIGINT UNSIGNED NOT NULL,
+    coupon VARCHAR(40) NOT NULL DEFAULT '',
+    discount BIGINT UNSIGNED NOT NULL DEFAULT 0,
+    total BIGINT UNSIGNED NOT NULL,
+    payment_method VARCHAR(16) NOT NULL DEFAULT 'cod',
+    qr_paid_at DATETIME NULL,
+    status VARCHAR(30) NOT NULL DEFAULT 'processing',
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+CREATE TABLE order_items (
+    original_price BIGINT UNSIGNED NULL,
+    sale_percent TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    order_id INT UNSIGNED NOT NULL REFERENCES orders(id),
+    variant_id INT UNSIGNED NOT NULL REFERENCES variants(id),
+    name VARCHAR(255) NOT NULL,
+    platform VARCHAR(32) NOT NULL,
+    quality VARCHAR(100) NOT NULL,
+    price BIGINT UNSIGNED NOT NULL,
+    quantity INT UNSIGNED NOT NULL
+) ENGINE=InnoDB;
+CREATE TABLE reviews (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    customer_id INT UNSIGNED NOT NULL,
+    revision INT UNSIGNED NOT NULL DEFAULT 1,
+    updated_at DATETIME NULL,
+    CONSTRAINT reviews_customer_fk FOREIGN KEY (customer_id) REFERENCES customers(id),
+    game_id INT UNSIGNED NOT NULL REFERENCES games(id),
+    UNIQUE KEY reviews_owner_game (customer_id,game_id),
+    author VARCHAR(150) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    rating TINYINT UNSIGNED NOT NULL CHECK (rating BETWEEN 1 AND 5),
+    body TEXT NOT NULL,
+    approved BOOLEAN NOT NULL DEFAULT 0,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS favorites (
+    customer_id INT UNSIGNED NOT NULL,
+    game_id INT UNSIGNED NOT NULL,
+    created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (customer_id,game_id),
+    FOREIGN KEY (customer_id) REFERENCES customers(id) ON DELETE CASCADE,
+    FOREIGN KEY (game_id) REFERENCES games(id) ON DELETE CASCADE
+) ENGINE=InnoDB;

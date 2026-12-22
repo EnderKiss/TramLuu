@@ -1,0 +1,84 @@
+.sales {display:grid;gap:var(--gap);grid-template-columns:minmax(0,1fr);font-variant-numeric:tabular-nums}
+.sales[aria-busy=true] {cursor:progress;opacity:.8}
+.sales-filters,.sales-title,.sales-breakdown div,.sales-switch {display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.sales-filters {padding-top:4px}
+.sales-switch {background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px;gap:4px;margin-right:auto}
+.sales-switch a {padding:8px 16px;color:#bdc8c2;font-weight:600;border-radius:7px}
+.sales-switch a[aria-current] {background:var(--signal);color:#132118}
+.sales-switch a:hover:not([aria-current]) {color:white;background:#2a3931}
+.sales select {margin:0;width:auto;min-height:44px}
+.sales [hidden] {display:none}
+.sales-numbers,.sales-grid {display:grid;gap:var(--gap);grid-template-columns:repeat(4,minmax(0,1fr))}
+.sales-numbers .ad-card {color:#c3d0c8;font-size:14px}
+.sales-numbers strong {display:block;font-size:clamp(21px,1.9vw,32px);color:white;letter-spacing:-.04em;margin-top:10px;overflow-wrap:anywhere}
+.sales-numbers .ad-card:first-child {background:linear-gradient(115deg,#243625,#1a261f);border-color:#4a603a}
+.sales-numbers .ad-card:first-child strong,.sales-numbers svg,.rank-game strong,.sales-table a {color:var(--signal)}
+.sales-numbers svg {float:right}
+.sales-numbers :nth-child(2) svg {color:#8edafa}
+.sales-numbers :nth-child(3) svg {color:#ffb889}
+.sales-numbers :nth-child(4) svg {color:#cba7ff}
+.sales-grid {grid-template-columns:minmax(0,1.8fr) minmax(325px,1fr);align-items:start}
+.sales h2 {margin:0}
+.sales p {margin:5px 0 16px;font-size:14px}
+.sales-title,.sales-breakdown div {justify-content:space-between}
+.sales-title select {font-size:14px;min-height:38px;padding:6px 9px}
+.sales-readout {color:#e4eddf;background:#101715;border-radius:8px;padding:11px 14px;margin:14px 0 24px;min-height:43px;font-size:14px}
+.sales-readout strong {color:var(--signal)}
+.plot {height:230px;display:flex;gap:12px;margin:0 0 38px;--bar:var(--signal)}
+.plot[data-mode=orders] {--bar:#8edafa}
+.plot[data-mode=units] {--bar:#ffb889}
+.axis {display:flex;flex-direction:column;justify-content:space-between;text-align:right;color:var(--muted);font-size:12px;line-height:1;margin-block:-6px;white-space:nowrap}
+.bars {flex:1;display:flex;min-width:0;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 25%;border-bottom:1px solid #536359}
+.bars button {position:relative;padding:0;flex:1;min-width:0;background:transparent;border-radius:4px 4px 0 0;align-items:end}
+.bars i {width:66%;max-width:36px;border-radius:4px 4px 0 0;background:var(--bar);opacity:.77}
+.bars button:hover,.bars button[aria-pressed=true] {background:#ffffff0c}
+.bars button[aria-pressed=true] i {opacity:1}
+.bars span {position:absolute;top:calc(100% + 7px);color:var(--muted);font-size:12px;font-weight:400}
+.bars [aria-pressed=true] span {color:var(--bar);font-weight:700}
+.bars[data-monthly="0"] button:nth-child(even) span {visibility:hidden}
+.sales-table {border-block:1px solid var(--line);padding-block:12px}
+.sales-table summary {color:#dae4d9;cursor:pointer;font-size:14px}
+.sales-table table {width:100%;border-collapse:collapse;margin-top:12px;font-size:14px;text-align:right}
+.sales-table :is(th,td) {padding:8px 3px;border-top:1px solid var(--line)}
+.sales-table :is(th,td):first-child {text-align:left}
+.sales-breakdown {margin:14px 0 0}
+.sales-breakdown div {padding:5px 0;color:var(--muted)}
+.sales-breakdown dd {margin:0;color:#f5f8f6}
+.sales-breakdown div:last-child {border-top:1px dashed #506156;margin-top:10px;padding-top:14px;font-weight:700;color:white;font-size:1.1rem}
+.sales-breakdown div:last-child dd {color:var(--signal)}
+.rank-game {display:grid;grid-template-columns:20px 44px minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.rank-game:last-child {padding-bottom:0}
+.rank-game img {width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:5px}
+.rank-game b {color:#afbbb5;text-align:center}
+.rank-game:first-of-type b {color:var(--signal)}
+.rank-game small {display:block;color:var(--muted);margin-top:4px}
+.rank-game a {font-weight:650}
+.rank-game div:last-child {text-align:right}
+.sales-empty {background:#111916;border-radius:8px;padding:36px 12px;text-align:center;color:var(--muted)}
+@media(max-width:1140px) {
+    .sales-grid {grid-template-columns:minmax(0,1fr)}
+    .sales-numbers {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px) {
+    .sales-switch {width:100%;text-align:center}
+    .sales-switch a,.sales-filters select {flex:1 0 auto}
+    .sales-filters button {flex:1 0 auto}
+    .sales-numbers svg {display:none}
+    .sales-numbers .ad-card {padding:12px;font-size:13px}
+    .sales-numbers strong {font-size:19px}
+    .sales-title select,.sales-filters select {padding:6px;font-size:14px}
+    .sales-readout {font-size:13px;padding:10px}
+    .plot {height:190px;gap:5px}
+    .bars[data-monthly="0"] button:not(:nth-child(6n+1)) span,.bars[data-monthly="1"] button:nth-child(even) span {visibility:hidden}
+    .bars span,.axis {font-size:11px}
+    .sales-table table {font-size:12px}
+    .rank-game {gap:8px;grid-template-columns:16px 36px minmax(0,1fr) auto;font-size:14px}
+}
+
+.bars button[aria-pressed=true] span {visibility:visible}
+.bars button:has(+ [aria-pressed=true]) span,.bars button[aria-pressed=true]+button span {visibility:hidden}
+@media(max-width:410px) {
+    .sales-filters button {flex-basis:100%}
+    .sales-title select {width:100%}
+    .sales-readout {min-height:60px}
+}

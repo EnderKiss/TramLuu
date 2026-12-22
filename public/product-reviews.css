@@ -1,0 +1,51 @@
+.tl-detail > section#reviews[hidden] {display:none}
+.tl-detail > section#reviews:not([hidden]) {
+    display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);
+    align-items:start;padding:clamp(16px,2.5vw,36px);margin-top:20px;overflow-wrap:anywhere;
+    background:#fffef9;color:var(--store,var(--ink));border:1px solid var(--rule);border-radius:16px
+}
+#reviews .review-login {background:#eff2e7;padding:clamp(16px,2vw,26px);border-radius:12px}
+#reviews .review-login a {display:inline-block;background:var(--signal);color:var(--ink);padding:11px 16px;border-radius:9px;font-weight:700;text-decoration:none}
+#reviews .review-login a:hover {background:#c6ed52}
+#reviews>* {min-width:0}
+#reviews :is(h2,h3) {margin:0 0 14px;font-size:1.35rem}
+#reviews .review-average {display:flex;align-items:center;gap:10px;margin:0 0 18px}
+#reviews .review-average strong {font-size:2rem;line-height:1.2;border-bottom:5px solid var(--signal)}
+#reviews article {padding:18px 0;border-top:1px solid var(--rule)}
+#review-write {scroll-margin-top:88px}
+#reviews .review-by {display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#reviews time,#reviews small {font-size:.88rem;color:#536258}
+#reviews article span {color:#87520f;letter-spacing:2px}
+#reviews article p {margin:6px 0 0;line-height:1.65}
+#reviews form {border-left:1px solid var(--rule);padding-left:clamp(20px,3vw,44px)}
+#reviews form>label {display:grid;gap:6px;margin:0 0 14px}
+#reviews form>label,#reviews legend {font-weight:600;color:inherit}
+#reviews form>label :is(input,textarea) {
+    min-width:0;width:100%;min-height:44px;padding:10px 12px;border:1px solid #9ba69d;
+    background:white;color:inherit;font:400 1rem/1.45 "Segoe UI",sans-serif;border-radius:10px
+}
+#reviews textarea {resize:vertical}
+#reviews fieldset {min-width:0;padding:0;border:0;margin:0 0 12px}
+#reviews legend {padding:0}
+#reviews .review-stars {display:flex;margin-top:4px}
+#reviews .review-stars label {position:relative;display:block;width:44px;min-width:0;margin:0}
+#reviews .review-stars input {position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#reviews .review-stars span {display:block;text-align:center;font:30px/44px sans-serif;color:#89948e;border-radius:8px}
+#reviews .review-stars label:has(input:checked) span,
+#reviews .review-stars label:has(~ label input:checked) span {color:#87520f;background:#fff0c7}
+#reviews .review-stars input:checked+span {box-shadow:inset 0 -3px #87520f}
+@media(hover:hover) {
+    #reviews .review-stars label:hover span {background:var(--signal);color:var(--store,var(--ink))}
+}
+#reviews .review-stars input:focus-visible+span,#reviews :is(textarea,button,input):focus-visible {outline:3px solid #19786d;outline-offset:2px}
+#reviews small {display:block;margin-bottom:12px}
+#reviews form button.button.alt {
+    width:100%;min-height:48px;padding:10px 16px;background:var(--signal);color:var(--store,var(--ink));
+    border:1px solid currentColor;border-radius:12px;box-shadow:0 3px currentColor;font-weight:650;cursor:pointer
+}
+#reviews form button.button.alt:hover {background:#c6ed52}
+#reviews form button.button.alt:active {transform:translateY(2px);box-shadow:none}
+@media(max-width:760px) {
+    .tl-detail > section#reviews:not([hidden]) {grid-template-columns:minmax(0,1fr)}
+    #reviews form {border:0;border-top:1px solid var(--rule);padding:20px 0 0}
+}
